@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
@@ -28,6 +29,8 @@ public class TaskService {
         Optional<Task> task = findTaskById(id);
         if (task.isPresent()){
             task.get().setDescription(des);
+            task.get().getUpdatedAt();
+
             return true;
         }
         return false;
