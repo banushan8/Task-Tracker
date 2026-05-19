@@ -55,5 +55,19 @@ public class TaskService {
         return tasksList;
     }
 
+    public List<Task> listTasks(String status){
+        ArrayList<Task> newList = new ArrayList<>();
+        if(status == null) {
+            return tasksList;
+        }
+        for (Task task:tasksList){
+           if (task.getStatus().equals(status)) {
+                newList.add(task);
+
+           }
+        }
+        return newList;
+    }
+
 
 }
