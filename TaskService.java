@@ -25,6 +25,9 @@ public class TaskService {
         return Optional.empty();
     }
 
+    // Optional is NOT the real object
+    // Task is the real object inside it
+
     public Boolean updateTask(int id, String des){
         Optional<Task> task = findTaskById(id);
         if (task.isPresent()){
@@ -34,6 +37,17 @@ public class TaskService {
             return true;
         }
         return false;
+    }
+
+    public String deleteTask(int id){
+        Optional<Task> task = findTaskById(id);
+        if (task.isPresent()){
+            Task taskToDelete = task.get();
+            tasksList.remove(taskToDelete);
+            return "Task is deleted successfully";
+        }
+       return "Id is not valid";
+
     }
 
 
