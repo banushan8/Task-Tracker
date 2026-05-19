@@ -28,11 +28,13 @@ public class TaskService {
     public Boolean updateTask(int id, String des){
         Optional<Task> task = findTaskById(id);
         if (task.isPresent()){
-            task.get().setDescription(des);
-            task.get().getUpdatedAt();
-
+            Task task1 = task.get();
+            task1.setDescription(des);
+            task1.setUpdatedAt(LocalDateTime.now());
             return true;
         }
         return false;
     }
+
+
 }
