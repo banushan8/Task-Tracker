@@ -1,9 +1,14 @@
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 public class TaskService {
 
     int currentId = 1;
@@ -68,6 +73,30 @@ public class TaskService {
         }
         return newList;
     }
+
+
+    // file
+    public void file() throws IOException {
+
+        Path path = Path.of("newJson.json");
+
+        if (Files.notExists(path)) {
+            Files.createFile(path);
+            System.out.println("file created");
+        } else {
+            System.out.println("file already existed");
+        }
+
+        for(Task task: tasksList){
+
+    }
+
+
+}
+
+
+
+
 
 
 }
